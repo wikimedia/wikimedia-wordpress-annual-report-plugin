@@ -2,6 +2,7 @@
 /**
  * Filter ToC block to inject progress indicator and jumplist.
  */
+
 declare( strict_types=1 );
 
 namespace WMF\Reports\Blocks\Table_of_Contents;

@@ -2,6 +2,7 @@
 /**
  * Block-specific PHP logic for the Overlay block.
  */
+
 declare( strict_types=1 );
 
 namespace WMF\Reports\Blocks\Animation;
@@ -40,8 +41,8 @@ function strip_problematic_encoded_html( string $block_content ): string {
  * run it through the encoded HTML removal filter above. This allows the
  * field to be transparently removed from the post content on load.
  *
- * @param WP_REST_Response $response Outgoing REST response.
- * @return WP_REST_Response Filtered response.
+ * @param \WP_REST_Response $response Outgoing REST response.
+ * @return \WP_REST_Response Filtered response.
  */
 function strip_problematic_encoded_html_from_rest_content( $response ) {
 	$data = $response->get_data();

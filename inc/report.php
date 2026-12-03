@@ -2,6 +2,7 @@
 /**
  * Custom post type for reports
  */
+
 declare( strict_types=1 );
 
 namespace WMF\Reports\Report;

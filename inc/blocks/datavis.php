@@ -2,6 +2,7 @@
 /**
  * Block-specific PHP logic for the Vega Lite plugin Data Visualization block.
  */
+
 declare( strict_types=1 );
 
 namespace WMF\Reports\Blocks\Datavis;

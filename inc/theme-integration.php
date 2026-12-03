@@ -2,6 +2,7 @@
 /**
  * Integration logic for Foundation & Endowment sites.
  */
+
 declare( strict_types=1 );
 
 namespace WMF\Reports\Theme_Integration;

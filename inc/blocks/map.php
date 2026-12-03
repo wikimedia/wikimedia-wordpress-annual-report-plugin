@@ -2,6 +2,7 @@
 /**
  * Block-specific PHP logic for the Map block.
  */
+
 declare( strict_types=1 );
 
 namespace WMF\Reports\Blocks\Map;

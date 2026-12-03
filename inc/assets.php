@@ -5,11 +5,11 @@
 
 namespace WMF\Reports\Assets;
 
+use WMF\Reports\Asset_Loader;
+
 use const WMF\Reports\Blocks\Map\MAP_API_OPTION_KEY;
 use const WMF\Reports\PLUGIN_PATH;
 use const WMF\Reports\PLUGIN_VERSION;
-
-use WMF\Reports\Asset_Loader;
 
 /**
  * Attach hooks.

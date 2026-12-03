@@ -3,6 +3,7 @@
  * Semi-private helpers namespace to separate the plugin's public loader API
  * methods from its internal utility functions.
  */
+
 declare( strict_types=1 );
 
 namespace WMF\Reports\Asset_Loader\Utilities;

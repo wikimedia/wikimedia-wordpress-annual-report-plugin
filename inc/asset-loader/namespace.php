@@ -6,6 +6,7 @@
  *
  * @see https://developer.wordpress.org/block-editor/getting-started/devenv/get-started-with-wp-scripts/
  */
+
 declare( strict_types=1 );
 
 namespace WMF\Reports\Asset_Loader;
