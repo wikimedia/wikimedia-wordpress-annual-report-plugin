@@ -5,7 +5,7 @@
 
 namespace WMF\Reports\Assets;
 
-use WMF\Reports\Asset_Loader;
+use WMF\Reports\Asset_Loader; // phpcs:ignore PSR2R.Namespaces.UseInAlphabeticalOrder.Order -- PSR12 puts class imports before const imports; the two sniffs conflict.
 
 use const WMF\Reports\Blocks\Map\MAP_API_OPTION_KEY;
 use const WMF\Reports\PLUGIN_PATH;

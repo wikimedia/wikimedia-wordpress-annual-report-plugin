@@ -66,13 +66,14 @@ function render_jumplist( array $waypoints ): string {
 				<div class="wmf-toc-jumplist__items">
 					<?php
 					foreach ( $waypoints as $waypoint ) {
-						if ( empty( $waypoint->tocSlug ) || empty( $waypoint->tocLabel ) ) {
+						if ( empty( $waypoint->tocSlug ) || empty( $waypoint->tocLabel ) ) { // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Saved block attribute keys.
 							continue;
 						}
 						printf(
 							'<a href="#%s">%s</a>',
-							esc_attr( $waypoint->tocSlug ), // esc_url would add https://.
-							esc_html( $waypoint->tocLabel )
+							// esc_url would add https://.
+							esc_attr( $waypoint->tocSlug ), // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Saved block attribute keys.
+							esc_html( $waypoint->tocLabel ) // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Saved block attribute keys.
 						);
 					}
 					?>
