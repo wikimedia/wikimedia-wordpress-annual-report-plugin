@@ -21,7 +21,7 @@ function bootstrap() {
  * @param array  $block   Block data array.
  * @return string Filtered content with injected additional elements.
  */
-function inject_jumplist( string $content, array $block ) : string {
+function inject_jumplist( string $content, array $block ): string {
 	if ( $block['blockName'] !== 'wmf-reports/table-of-contents' ) {
 		return $content;
 	}
@@ -41,7 +41,7 @@ function inject_jumplist( string $content, array $block ) : string {
  * @param stdClass[] $waypoints Array of waypoints.
  * @return string Rendered jumplist markup.
  */
-function render_jumplist( array $waypoints ) : string {
+function render_jumplist( array $waypoints ): string {
 	ob_start();
 	?>
 	<div class="wmf-toc-jumplist">
@@ -100,7 +100,7 @@ function render_jumplist( array $waypoints ) : string {
  * @param array  $block   Block data array.
  * @return string Filtered content with injected additional elements.
  */
-function set_hightlight_color( string $content, array $block ) : string {
+function set_hightlight_color( string $content, array $block ): string {
 	if ( $block['blockName'] !== 'wmf-reports/table-of-contents' ) {
 		return $content;
 	}

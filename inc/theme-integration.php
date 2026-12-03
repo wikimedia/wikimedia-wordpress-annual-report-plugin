@@ -20,7 +20,7 @@ function bootstrap() {
  *
  * @param bool $hide_page_title Whether to hide page title
  */
-function suppress_page_title_h1_on_reports( bool $hide_page_title ) : bool {
+function suppress_page_title_h1_on_reports( bool $hide_page_title ): bool {
 	if ( is_singular( Report\POST_TYPE ) ) {
 		return true;
 	}

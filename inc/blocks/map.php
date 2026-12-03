@@ -23,7 +23,7 @@ function bootstrap() {
  *
  * @return void
  */
-function register_map_settings() : void {
+function register_map_settings(): void {
 	register_setting(
 		'wmf-settings',
 		MAP_API_OPTION_KEY,
@@ -40,7 +40,7 @@ function register_map_settings() : void {
  *
  * @return void
  */
-function add_map_settings_page() : void {
+function add_map_settings_page(): void {
 	add_options_page(
 		esc_html__( 'Map Settings', 'wmf-reports' ),
 		esc_html__( 'Map Settings', 'wmf-reports' ),
@@ -53,29 +53,29 @@ function add_map_settings_page() : void {
 /**
  * Render the settings page.
  */
-function render_map_settings_admin_page() : void {
-?>
+function render_map_settings_admin_page(): void {
+	?>
 <div class="wrap">
-    <h1><?php esc_html_e( 'Map Settings', 'wmf-reports' ); ?></h1>
-    <p><?php esc_html_e( 'This admin screen lets you manage your map settings.', 'wmf-reports' ); ?></p>
+	<h1><?php esc_html_e( 'Map Settings', 'wmf-reports' ); ?></h1>
+	<p><?php esc_html_e( 'This admin screen lets you manage your map settings.', 'wmf-reports' ); ?></p>
 
-    <form method="post">
-        <?php
+	<form method="post">
+		<?php
 			$api_key = (string) get_option( MAP_API_OPTION_KEY, '' );
-			?>
+		?>
 
-        <h2 class="title"><?php esc_html_e( 'API Key', 'wmf-reports' ); ?></h2>
-        <p><?php esc_html_e( 'Use this section to manage your API Key.', 'wmf-reports' ); ?></p>
-        <table class="form-table permalink-structure" role="presentation">
-            <tbody>
-                <tr>
-                    <th scope="row">
-                        <label for="map_api_key"><?php esc_html_e( 'Mapbox API Key', 'wmf-reports' ); ?></label>
-                    </th>
-                    <td>
-                        <p>
-                            <input id="map_api_key" name="<?php echo esc_attr( MAP_API_OPTION_KEY ); ?>"
-                                type="text" value="<?php echo esc_attr( $api_key ); ?>" />
+		<h2 class="title"><?php esc_html_e( 'API Key', 'wmf-reports' ); ?></h2>
+		<p><?php esc_html_e( 'Use this section to manage your API Key.', 'wmf-reports' ); ?></p>
+		<table class="form-table permalink-structure" role="presentation">
+			<tbody>
+				<tr>
+					<th scope="row">
+						<label for="map_api_key"><?php esc_html_e( 'Mapbox API Key', 'wmf-reports' ); ?></label>
+					</th>
+					<td>
+						<p>
+							<input id="map_api_key" name="<?php echo esc_attr( MAP_API_OPTION_KEY ); ?>"
+								type="text" value="<?php echo esc_attr( $api_key ); ?>" />
 							<p class="description">
 								<?php
 								printf(
@@ -85,17 +85,17 @@ function render_map_settings_admin_page() : void {
 								)
 								?>
 							</p>
-                        </p>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
+						</p>
+					</td>
+				</tr>
+			</tbody>
+		</table>
 
-        <?php wp_nonce_field( MAP_SETTINGS_NONCE_ACTION ); ?>
-        <input type="submit" value="Save" class="button button-primary button-large">
-    </form>
+		<?php wp_nonce_field( MAP_SETTINGS_NONCE_ACTION ); ?>
+		<input type="submit" value="Save" class="button button-primary button-large">
+	</form>
 </div>
-<?php
+	<?php
 }
 
 /**
@@ -103,7 +103,7 @@ function render_map_settings_admin_page() : void {
  *
  * @return void
  */
-function save_map_settings_options() : void {
+function save_map_settings_options(): void {
 	// If the user cannot manage_options, bail.
 	if ( ! current_user_can( 'manage_options' ) ) {
 		return;
@@ -127,7 +127,7 @@ function save_map_settings_options() : void {
  *
  * @return void
  */
-function show_updated_notice() : void {
+function show_updated_notice(): void {
 	$class   = 'notice notice-success is-dismissible';
 	$message = esc_html__( 'Settings Saved.', 'wmf-reports' );
 

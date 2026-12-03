@@ -6,12 +6,10 @@ declare( strict_types=1 );
 
 namespace WMF\Reports\Blocks\Datavis;
 
-use WMF\Reports\Report;
-
 /**
  * Attach hooks.
  */
-function bootstrap() : void {
+function bootstrap(): void {
 	add_filter( 'render_block', __NAMESPACE__ . '\\inject_embed_config', 10, 2 );
 }
 
@@ -23,7 +21,7 @@ function bootstrap() : void {
  * @param array  $block         The full block, including name and attributes.
  * @return string Filtered block content.
  */
-function inject_embed_config( string $block_content, array $block ) : string {
+function inject_embed_config( string $block_content, array $block ): string {
 	if ( $block['blockName'] !== 'vegalite-plugin/visualization' ) {
 		return $block_content;
 	}

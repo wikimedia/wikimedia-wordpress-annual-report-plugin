@@ -9,7 +9,7 @@ namespace WMF\Reports\Blocks\Expandable;
 /**
  * Attach hooks.
  */
-function bootstrap() : void {
+function bootstrap(): void {
 	add_filter( 'render_block', __NAMESPACE__ . '\\inject_ids_and_inline_styles', 10, 2 );
 }
 
@@ -21,7 +21,7 @@ function bootstrap() : void {
  * @param array  $block         The full block, including name and attributes.
  * @return string Filtered block content.
  */
-function inject_ids_and_inline_styles( string $block_content, array $block ) : string {
+function inject_ids_and_inline_styles( string $block_content, array $block ): string {
 	if ( $block['blockName'] !== 'wmf-reports/expandable' ) {
 		return $block_content;
 	}

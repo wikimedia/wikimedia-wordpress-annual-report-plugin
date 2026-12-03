@@ -24,7 +24,7 @@ function bootstrap() {
 /**
  * Register custom post type for reports.
  */
-function register_post_type() : void {
+function register_post_type(): void {
 	$labels = [
 		'name'               => _x( 'Reports', 'post type general name', 'wmf-reports' ),
 		'singular_name'      => _x( 'Report', 'post type singular name', 'wmf-reports' ),
@@ -67,7 +67,7 @@ function register_post_type() : void {
 /**
  * Register blocks from their built block.json files.
  */
-function register_blocks() : void {
+function register_blocks(): void {
 	$block_dirs = glob( dirname( __DIR__ ) . '/build/blocks/*/block.json' );
 
 	foreach ( $block_dirs as $block_dir ) {
@@ -139,7 +139,7 @@ function allow_some_report_blocks_globally( $allowed_block_types ) {
  *
  * @return string The template file to use.
  */
-function single_template( string $template ) : string {
+function single_template( string $template ): string {
 	global $post;
 
 	// Use the theme's page.php template to render reports.
@@ -156,7 +156,7 @@ function single_template( string $template ) : string {
  *
  * @return bool Whether we're viewing or editing a Report.
  */
-function is_report_page() : bool {
+function is_report_page(): bool {
 	if ( ! is_admin() ) {
 		$current_post_type = get_post_type();
 		if ( ! empty( $current_post_type ) ) {

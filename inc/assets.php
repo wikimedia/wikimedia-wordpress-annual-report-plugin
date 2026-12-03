@@ -5,17 +5,17 @@
 
 namespace WMF\Reports\Assets;
 
+use const WMF\Reports\Blocks\Map\MAP_API_OPTION_KEY;
 use const WMF\Reports\PLUGIN_PATH;
 use const WMF\Reports\PLUGIN_VERSION;
-use WMF\Reports\Asset_Loader;
 
-use const WMF\Reports\Blocks\Map\MAP_API_OPTION_KEY;
+use WMF\Reports\Asset_Loader;
 
 /**
  * Attach hooks.
  */
 function bootstrap() {
-	add_action( 'body_class', __NAMESPACE__ . '\\add_body_classes'  );
+	add_action( 'body_class', __NAMESPACE__ . '\\add_body_classes' );
 	add_action( 'init', __NAMESPACE__ . '\\register_dependency_scripts' );
 	add_action( 'enqueue_block_editor_assets', __NAMESPACE__ . '\\enqueue_editor_assets' );
 	add_action( 'enqueue_block_assets', __NAMESPACE__ . '\\enqueue_editor_styles' );
@@ -30,17 +30,17 @@ function bootstrap() {
 /**
  * Output the current theme so that we can target only that.
  *
-* @param string $classes Class to output to the body tag.
+ * @param string $classes Class to output to the body tag.
  */
 function add_body_classes( $classes ) {
-	$classes[] = get_option('stylesheet');
+	$classes[] = get_option( 'stylesheet' );
 	return $classes;
 }
 
 /**
  * Register script handles which will be used as dependencies of other blocks.
  */
-function register_dependency_scripts() : void {
+function register_dependency_scripts(): void {
 	wp_register_script(
 		'mapbox-gl',
 		'https://api.mapbox.com/mapbox-gl-js/v3.2.0/mapbox-gl.js',
@@ -57,7 +57,7 @@ function register_dependency_scripts() : void {
  * @param string   $policy_type     CSP type.
  * @return string[] Filtered list of permitted origins.
  */
-function allow_mapbox_csp_origins( array $allowed_origins, string $policy_type ) : array {
+function allow_mapbox_csp_origins( array $allowed_origins, string $policy_type ): array {
 	if ( in_array( $policy_type, [ 'script-src', 'style-src' ], true ) ) {
 		$allowed_origins[] = 'https://api.mapbox.com';
 	}
@@ -74,7 +74,7 @@ function allow_mapbox_csp_origins( array $allowed_origins, string $policy_type )
  * @param string[] $headers Associative array of headerd to set.
  * @return string[] Updated HTTP headers array.
  */
-function set_blob_worker_src_csp( array $headers ) : array {
+function set_blob_worker_src_csp( array $headers ): array {
 	preg_match( '/worker-src[^;]+blob:/', $headers['Content-Security-Policy'], $already_has_blob );
 	if ( $already_has_blob ) {
 		return $headers;
@@ -82,8 +82,8 @@ function set_blob_worker_src_csp( array $headers ) : array {
 
 	if ( strpos( $headers['Content-Security-Policy'], 'worker-src' ) !== false ) {
 		$headers['Content-Security-Policy'] = preg_replace(
-			"/worker-src /",
-			"worker-src blob: ",
+			'/worker-src /',
+			'worker-src blob: ',
 			$headers['Content-Security-Policy']
 		);
 	} else {
@@ -101,7 +101,7 @@ function set_blob_worker_src_csp( array $headers ) : array {
  * @param string[] $headers Associative array of headerd to set.
  * @return string[] Updated HTTP headers array.
  */
-function set_connect_src_origins( array $headers ) : array {
+function set_connect_src_origins( array $headers ): array {
 	$headers['Content-Security-Policy'] = preg_replace(
 		"/connect-src 'self'/",
 		"connect-src 'self' https://api.mapbox.com https://events.mapbox.com",
@@ -115,7 +115,7 @@ function set_connect_src_origins( array $headers ) : array {
 
 	$localhost_srcs = array_reduce(
 		[ 8080, 8887, 8888 ],
-		function( $carry, $port ) {
+		function ( $carry, $port ) {
 			return $carry .= "ws://localhost:$port wss://localhost:$port http://localhost:$port https://localhost:$port ";
 		},
 		''
@@ -136,7 +136,7 @@ function set_connect_src_origins( array $headers ) : array {
  * @param string $relative_file_path Path to target file within build/.
  * @return string Fully-formed public URI for this file.
  */
-function build_file_uri( string $relative_file_path ) : string {
+function build_file_uri( string $relative_file_path ): string {
 	return plugin_dir_url( PLUGIN_PATH . '/plugin.php' ) . 'build/' . $relative_file_path;
 }
 
@@ -146,14 +146,14 @@ function build_file_uri( string $relative_file_path ) : string {
  * @param string $relative_file_path Path to target file within build/.
  * @return string Full file system path to this file.
  */
-function build_file_path( string $relative_file_path = '' ) : string {
+function build_file_path( string $relative_file_path = '' ): string {
 	return PLUGIN_PATH . '/build/' . $relative_file_path;
 }
 
 /**
  * Enqueue these assets in the block editor.
  */
-function enqueue_editor_assets() : void {
+function enqueue_editor_assets(): void {
 	Asset_Loader\enqueue_script_asset(
 		'annual-report-plugin-editor',
 		build_file_path( 'editor.asset.php' ),
@@ -165,7 +165,7 @@ function enqueue_editor_assets() : void {
 		'wmf',
 		[
 			'apiKey' => get_option( MAP_API_OPTION_KEY ),
-			'theme' => get_option('stylesheet'),
+			'theme' => get_option( 'stylesheet' ),
 		],
 	);
 }
@@ -176,7 +176,7 @@ function enqueue_editor_assets() : void {
  * The post editor runs in an iframe, which only loads styles enqueued on
  * enqueue_block_assets. This hook also fires on the frontend, so bail there.
  */
-function enqueue_editor_styles() : void {
+function enqueue_editor_styles(): void {
 	if ( ! is_admin() ) {
 		return;
 	}
@@ -185,7 +185,7 @@ function enqueue_editor_styles() : void {
 		'annual-report-plugin-editor',
 		build_file_uri( 'editor.css' ),
 		[
-			'dashicons'
+			'dashicons',
 		],
 		wp_get_environment_type() === 'local'
 			? filemtime( build_file_path( 'editor.css' ) )
@@ -198,7 +198,7 @@ function enqueue_editor_styles() : void {
 /**
  * Enqueue these assets only on the frontend.
  */
-function enqueue_frontend_scripts() : void {
+function enqueue_frontend_scripts(): void {
 	Asset_Loader\enqueue_script_asset(
 		'annual-report-plugin-frontend',
 		build_file_path( 'frontend.asset.php' ),
@@ -219,12 +219,12 @@ function enqueue_frontend_scripts() : void {
 /**
  * Enqueue these assets in the editor and the frontend.
  */
-function enqueue_frontend_styles() : void {
+function enqueue_frontend_styles(): void {
 	wp_enqueue_style(
 		'annual-report-plugin-frontend',
 		build_file_uri( 'frontend.css' ),
 		[
-			'dashicons'
+			'dashicons',
 		],
 		wp_get_environment_type() === 'local'
 			? filemtime( build_file_path( 'frontend.css' ) )

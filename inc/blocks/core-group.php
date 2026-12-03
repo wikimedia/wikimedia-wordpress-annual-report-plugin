@@ -11,7 +11,7 @@ use WP_HTML_Tag_Processor;
 /**
  * Attach hooks.
  */
-function bootstrap() : void {
+function bootstrap(): void {
 	add_filter( 'render_block', __NAMESPACE__ . '\\inject_ids', 10, 2 );
 }
 
@@ -22,12 +22,12 @@ function bootstrap() : void {
  * @param array  $block         The full block, including name and attributes.
  * @return string Filtered block content.
  */
-function inject_ids( string $block_content, array $block ) : string {
+function inject_ids( string $block_content, array $block ): string {
 	if ( $block['blockName'] !== 'core/group' ) {
 		return $block_content;
 	}
 
-	if ( empty( $block['attrs']['tocSlug'] ) && empty( $block['attrs']['fullViewportHeight' ] ) ) {
+	if ( empty( $block['attrs']['tocSlug'] ) && empty( $block['attrs']['fullViewportHeight'] ) ) {
 		// Saves on parsing HTML tags if we don't need to.
 		return $block_content;
 	}
@@ -39,7 +39,7 @@ function inject_ids( string $block_content, array $block ) : string {
 			$tags->set_attribute( 'id', $block['attrs']['tocSlug'] );
 		}
 		// Set the view height minimum if requested.
-		if ( ! empty( $block['attrs']['fullViewportHeight' ] ) ) {
+		if ( ! empty( $block['attrs']['fullViewportHeight'] ) ) {
 			$tags->set_attribute( 'style', 'min-height: 100vh' );
 		}
 		return $tags->get_updated_html();
