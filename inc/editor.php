@@ -57,9 +57,9 @@ function is_edit_post_screen( string $post_type = '' ): bool {
 
 	if ( ! empty( $post_type ) ) {
 		if ( $pagenow === 'post-new.php' ) {
-			return sanitize_text_field( $_GET['post_type'] ) === $post_type;
+			return sanitize_text_field( wp_unslash( $_GET['post_type'] ?? '' ) ) === $post_type;
 		}
-		$post_id = sanitize_text_field( $_GET['post'] );
+		$post_id = sanitize_text_field( wp_unslash( $_GET['post'] ?? '' ) );
 		if ( ! is_numeric( $post_id ) ) {
 			return false;
 		}

@@ -116,7 +116,7 @@ function save_map_settings_options(): void {
 	}
 
 	// Default Sportsbook.
-	$api_key = sanitize_text_field( $_REQUEST[ MAP_API_OPTION_KEY ] );
+	$api_key = sanitize_text_field( wp_unslash( $_REQUEST[ MAP_API_OPTION_KEY ] ?? '' ) );
 	update_option( MAP_API_OPTION_KEY, $api_key );
 
 	// Add a notice so we know the option has been updated.
