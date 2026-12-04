@@ -2,6 +2,7 @@
 /**
  * Block-specific PHP logic for the Overlay block.
  */
+
 declare( strict_types=1 );
 
 namespace WMF\Reports\Blocks\Overlay;
@@ -9,7 +10,7 @@ namespace WMF\Reports\Blocks\Overlay;
 /**
  * Attach hooks.
  */
-function bootstrap() : void {
+function bootstrap(): void {
 	add_filter( 'render_block', __NAMESPACE__ . '\\clone_share_button_to_top_of_overlay', 10, 2 );
 }
 
@@ -21,7 +22,7 @@ function bootstrap() : void {
  * @param array  $block         The full block, including name and attributes.
  * @return string Filtered block content.
  */
-function clone_share_button_to_top_of_overlay( string $block_content, array $block ) : string {
+function clone_share_button_to_top_of_overlay( string $block_content, array $block ): string {
 	if ( $block['blockName'] !== 'wmf-reports/overlay' ) {
 		return $block_content;
 	}
