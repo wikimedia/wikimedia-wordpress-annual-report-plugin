@@ -10,7 +10,7 @@ namespace WMF\Reports\Editor;
  *
  * @return boolean Are we on a block editor admin screen?
  */
-function is_block_editor_admin_screen() : bool {
+function is_block_editor_admin_screen(): bool {
 	if ( ! is_admin() || ! function_exists( 'get_current_screen' ) ) {
 		return false;
 	}
@@ -31,7 +31,7 @@ function is_block_editor_admin_screen() : bool {
  *                          is for a specific custom post type object.
  * @return bool Are we on a post edit screen in the admin?
  */
-function is_edit_post_screen( string $post_type = '' ) : bool {
+function is_edit_post_screen( string $post_type = '' ): bool {
 	if ( ! is_admin() ) {
 		return false;
 	}
@@ -57,9 +57,9 @@ function is_edit_post_screen( string $post_type = '' ) : bool {
 
 	if ( ! empty( $post_type ) ) {
 		if ( $pagenow === 'post-new.php' ) {
-			return sanitize_text_field( $_GET['post_type'] ) === $post_type;
+			return sanitize_text_field( wp_unslash( $_GET['post_type'] ?? '' ) ) === $post_type;
 		}
-		$post_id = sanitize_text_field( $_GET['post'] );
+		$post_id = sanitize_text_field( wp_unslash( $_GET['post'] ?? '' ) );
 		if ( ! is_numeric( $post_id ) ) {
 			return false;
 		}

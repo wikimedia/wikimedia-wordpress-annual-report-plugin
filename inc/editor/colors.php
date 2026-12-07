@@ -10,7 +10,7 @@ use const WMF\Reports\Report\POST_TYPE as REPORT_POST_TYPE;
 /**
  * Hook into WordPress.
  */
-function bootstrap() : void {
+function bootstrap(): void {
 	add_action( 'enqueue_block_editor_assets', __NAMESPACE__ . '\\disable_shiro_text_color_restrictions', 11 );
 	add_action( 'after_setup_theme', __NAMESPACE__ . '\\register_report_color_palette_override', 11 );
 }
@@ -18,7 +18,7 @@ function bootstrap() : void {
 /**
  * Unhook Shiro's color control overrides when editing a Report item.
  */
-function disable_shiro_text_color_restrictions() : void {
+function disable_shiro_text_color_restrictions(): void {
 	if ( ( get_current_screen()->post_type ?? '' ) !== REPORT_POST_TYPE ) {
 		return;
 	}
@@ -32,7 +32,7 @@ function disable_shiro_text_color_restrictions() : void {
 /**
  * Augment the color palette with Report-specific colors.
  */
-function register_report_color_palette_override() : void {
+function register_report_color_palette_override(): void {
 	$palette = get_theme_support( 'editor-color-palette' );
 
 	if ( is_array( $palette ) && isset( $palette[0][0]['color'] ) ) {
