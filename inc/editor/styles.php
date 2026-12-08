@@ -15,7 +15,7 @@ function bootstrap() {
 /**
  * Register our styles.
  */
-function register_styles() : void {
+function register_styles(): void {
 	register_block_style(
 		'core/heading',
 		[

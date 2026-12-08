@@ -2,6 +2,7 @@
 /**
  * Filter ToC block to inject progress indicator and jumplist.
  */
+
 declare( strict_types=1 );
 
 namespace WMF\Reports\Blocks\Table_of_Contents;
@@ -21,7 +22,7 @@ function bootstrap() {
  * @param array  $block   Block data array.
  * @return string Filtered content with injected additional elements.
  */
-function inject_jumplist( string $content, array $block ) : string {
+function inject_jumplist( string $content, array $block ): string {
 	if ( $block['blockName'] !== 'wmf-reports/table-of-contents' ) {
 		return $content;
 	}
@@ -41,7 +42,7 @@ function inject_jumplist( string $content, array $block ) : string {
  * @param stdClass[] $waypoints Array of waypoints.
  * @return string Rendered jumplist markup.
  */
-function render_jumplist( array $waypoints ) : string {
+function render_jumplist( array $waypoints ): string {
 	ob_start();
 	?>
 	<div class="wmf-toc-jumplist">
@@ -65,13 +66,14 @@ function render_jumplist( array $waypoints ) : string {
 				<div class="wmf-toc-jumplist__items">
 					<?php
 					foreach ( $waypoints as $waypoint ) {
-						if ( empty( $waypoint->tocSlug ) || empty( $waypoint->tocLabel ) ) {
+						if ( empty( $waypoint->tocSlug ) || empty( $waypoint->tocLabel ) ) { // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Saved block attribute keys.
 							continue;
 						}
 						printf(
 							'<a href="#%s">%s</a>',
-							esc_attr( $waypoint->tocSlug ), // esc_url would add https://.
-							esc_html( $waypoint->tocLabel )
+							// esc_url would add https://.
+							esc_attr( $waypoint->tocSlug ), // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Saved block attribute keys.
+							esc_html( $waypoint->tocLabel ) // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Saved block attribute keys.
 						);
 					}
 					?>
@@ -100,7 +102,7 @@ function render_jumplist( array $waypoints ) : string {
  * @param array  $block   Block data array.
  * @return string Filtered content with injected additional elements.
  */
-function set_hightlight_color( string $content, array $block ) : string {
+function set_hightlight_color( string $content, array $block ): string {
 	if ( $block['blockName'] !== 'wmf-reports/table-of-contents' ) {
 		return $content;
 	}
