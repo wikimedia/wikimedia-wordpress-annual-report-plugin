@@ -1,7 +1,7 @@
 <?php
 /**
  * Utility functions for the Annual Report plugin.
-*/
+ */
 
 namespace WMF\Reports\Utilities;
 

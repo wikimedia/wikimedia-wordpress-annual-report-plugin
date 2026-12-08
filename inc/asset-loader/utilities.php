@@ -3,6 +3,7 @@
  * Semi-private helpers namespace to separate the plugin's public loader API
  * methods from its internal utility functions.
  */
+
 declare( strict_types=1 );
 
 namespace WMF\Reports\Asset_Loader\Utilities;
@@ -16,10 +17,10 @@ const SCRIPT_DEBUG_WARNING = 'Hot reloading was requested but SCRIPT_DEBUG is fa
  * @param string[] $dependencies Array of dependency script handles.
  * @return bool Whether any dependency is a react-refresh runtime.
  */
-function includes_hmr_dependency( array $dependencies ) : bool {
+function includes_hmr_dependency( array $dependencies ): bool {
 	return array_reduce(
 		$dependencies,
-		function( $depends_on_runtime, $dependency_script_handle ) {
+		function ( $depends_on_runtime, $dependency_script_handle ) {
 			return $depends_on_runtime || $dependency_script_handle === 'wp-react-refresh-runtime';
 		},
 		false
@@ -35,7 +36,7 @@ function includes_hmr_dependency( array $dependencies ) : bool {
  *                                the public URI of the runtime.
  * @return string URI to a valid runtime.js file, or empty string if not found.
  */
-function infer_runtime_file_uri( $asset_file_path, $script_uri ) : string {
+function infer_runtime_file_uri( $asset_file_path, $script_uri ): string {
 	// Heuristic: the runtime is expected to be in the same folder, or a parent
 	// folder one level up from the target script.
 	$expected_runtime_file = dirname( $asset_file_path ) . '/runtime.js';
@@ -77,7 +78,7 @@ function infer_runtime_file_uri( $asset_file_path, $script_uri ) : string {
  *                                the public URI of the runtime.
  * @return string Handle of registered script runtime, or empty string if not found.
  */
-function detect_and_register_runtime_chunk( string $asset_file_path, string $script_uri ) : string {
+function detect_and_register_runtime_chunk( string $asset_file_path, string $script_uri ): string {
 	$runtime_uri = infer_runtime_file_uri( $asset_file_path, $script_uri );
 	if ( empty( $runtime_uri ) ) {
 		return '';
@@ -103,7 +104,7 @@ function detect_and_register_runtime_chunk( string $asset_file_path, string $scr
  *
  * @param array $asset_file Contents of a asset's *.asset.php file.
  */
-function warn_if_script_debug_not_enabled( array $asset_file = [] ) : void {
+function warn_if_script_debug_not_enabled( array $asset_file = [] ): void {
 	static $has_shown;
 
 	$is_script_debug_mode = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG;
@@ -126,7 +127,7 @@ function warn_if_script_debug_not_enabled( array $asset_file = [] ) : void {
  * Use the block editor notices package to show a warning in the editor if
  * hot reloading is required by a script when SCRIPT_DEBUG is disabled.
  */
-function show_editor_debug_mode_warning() : void {
+function show_editor_debug_mode_warning(): void {
 	?>
 	<script>
 	window.addEventListener( 'DOMContentLoaded', () => {
@@ -149,7 +150,7 @@ function show_editor_debug_mode_warning() : void {
  * Logs to error_log instead of showing visible error if not running locally,
  * though in practice HMR should never be running on deployed environments.
  */
-function show_local_frontend_debug_mode_warning() : void {
+function show_local_frontend_debug_mode_warning(): void {
 	if ( wp_get_environment_type() !== 'local' ) {
 		error_log( SCRIPT_DEBUG_WARNING );
 		return;
